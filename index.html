@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brew & Go | Mobile Coffee Cart</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-mug-hot"></i>
+                    <span>Brew & Go</span>
+                </div>
+                
+                <nav>
+                    <ul id="nav-menu">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#booking">Book Now</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+                
+                <button class="mobile-menu-btn" id="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Fresh Coffee On The Go</h1>
+            <p>Bringing artisan coffee directly to your office, event, or neighborhood. Book our mobile coffee cart for your next gathering or daily caffeine fix.</p>
+            <a href="#booking" class="btn">Book a Slot Now</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section">
+        <div class="container">
+            <h2 class="section-title" id="services">Our Services</h2>
+            <div class="services">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Event Catering</h3>
+                        <p>Perfect for corporate events, weddings, festivals, and private parties. We bring the coffee shop experience to you.</p>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Office Service</h3>
+                        <p>Regular weekday stops at office locations. Keep your team energized with premium coffee without leaving the workplace.</p>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Neighborhood Stops</h3>
+                        <p>We visit residential neighborhoods on weekends. Check our schedule to see when we'll be in your area.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section class="booking-section" id="booking">
+        <div class="container">
+            <div class="booking-container">
+                <div class="booking-form">
+                    <h2>Book Your Coffee Cart</h2>
+                    <form id="booking-form">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" required placeholder="Enter your full name">
+                            <div class="error-message" id="name-error">Please enter your name</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" required placeholder="Enter your email">
+                            <div class="error-message" id="email-error">Please enter a valid email address</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" required placeholder="Enter your phone number">
+                            <div class="error-message" id="phone-error">Please enter a valid phone number</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="event-type">Event Type *</label>
+                            <select id="event-type" required>
+                                <option value="">Select event type</option>
+                                <option value="office">Office Service</option>
+                                <option value="private-event">Private Event</option>
+                                <option value="wedding">Wedding</option>
+                                <option value="festival">Festival/Public Event</option>
+                                <option value="neighborhood">Neighborhood Stop</option>
+                            </select>
+                            <div class="error-message" id="event-type-error">Please select an event type</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="date">Selected Date *</label>
+                            <input type="text" id="date" readonly placeholder="Select a date from calendar" required>
+                            <div class="error-message" id="date-error">Please select a date</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="time">Selected Time Slot *</label>
+                            <input type="text" id="time" readonly placeholder="Select a time slot" required>
+                            <div class="error-message" id="time-error">Please select a time slot</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="guests">Estimated Number of Guests</label>
+                            <input type="number" id="guests" min="1" max="500" placeholder="Enter number of guests">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="location">Location/Address</label>
+                            <input type="text" id="location" placeholder="Enter your address or location">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="notes">Additional Notes</label>
+                            <textarea id="notes" rows="4" placeholder="Any special requests or details about your event"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn" id="submit-btn" style="width: 100%;">
+                            <span id="btn-text">Book Now</span>
+                            <span id="btn-spinner" class="spinner" style="display: none;"></span>
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="booking-info">
+                    <h3>Booking Details</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Select your preferred date and time</li>
+                        <li><i class="fas fa-check-circle"></i> Choose from available slots</li>
+                        <li><i class="fas fa-check-circle"></i> Fill in your contact details</li>
+                        <li><i class="fas fa-check-circle"></i> Receive confirmation within 24 hours</li>
+                        <li><i class="fas fa-check-circle"></i> All bookings are saved to our system</li>
+                    </ul>
+                    
+                    <div class="calendar">
+                        <div class="calendar-header">
+                            <button id="prev-month"><i class="fas fa-chevron-left"></i></button>
+                            <h3 id="current-month">June 2023</h3>
+                            <button id="next-month"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                        
+                        <div class="weekdays">
+                            <div class="weekday">Sun</div>
+                            <div class="weekday">Mon</div>
+                            <div class="weekday">Tue</div>
+                            <div class="weekday">Wed</div>
+                            <div class="weekday">Thu</div>
+                            <div class="weekday">Fri</div>
+                            <div class="weekday">Sat</div>
+                        </div>
+                        
+                        <div class="days" id="calendar-days">
+                            <!-- Calendar days will be generated by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <div class="time-slots">
+                        <h3>Available Time Slots</h3>
+                        <div class="slots-container" id="time-slots-container">
+                            <!-- Time slots will be generated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Brew & Go</h3>
+                    <p>Bringing artisan coffee directly to your location. Freshly brewed, sustainably sourced, and served with a smile.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Coffee Street, Brew City</p>
+                    <p><i class="fas fa-phone"></i> (123) 456-7890</p>
+                    <p><i class="fas fa-envelope"></i> hello@brewandgo.com</p>
+                    <p><i class="fas fa-clock"></i> Mon-Sun: 7am - 7pm</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <a href="#home">Home</a>
+                    <a href="#services">Services</a>
+                    <a href="#booking">Book Now</a>
+                    <a href="#">Menu</a>
+                    <a href="#">FAQ</a>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Brew & Go Mobile Coffee Cart. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Confirmation Modal -->
+    <div class="modal" id="confirmation-modal">
+        <div class="modal-content">
+            <i class="fas fa-check-circle modal-success"></i>
+            <h2>Booking Request Sent!</h2>
+            <p id="modal-message">Thank you for your booking request. We'll review it and send you a confirmation within 24 hours.</p>
+            <p id="booking-details"></p>
+            <button class="btn" id="close-modal">Close</button>
+        </div>
+    </div>
+
+    <!-- Error Modal -->
+    <div class="modal" id="error-modal">
+        <div class="modal-content">
+            <i class="fas fa-exclamation-circle modal-error"></i>
+            <h2>Booking Failed</h2>
+            <p id="error-message">There was an error submitting your booking. Please try again or contact us directly.</p>
+            <button class="btn" id="close-error-modal">Close</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
